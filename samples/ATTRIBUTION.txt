@@ -1,0 +1,29 @@
+Image: china.jpg
+Released under a creative commons license. [1]
+Attribution: Some rights reserved by danielbuechele [2]
+Retrieved 21st August, 2011 from [3] by Robert Layton
+
+[1] https://creativecommons.org/licenses/by/2.0/
+[2] https://www.flickr.com/photos/danielbuechele/
+[3] https://www.flickr.com/photos/danielbuechele/6061409035/sizes/z/in/photostream/
+
+
+Image: flower.jpg
+Released under a creative commons license. [1]
+Attribution: Some rights reserved by danielbuechele [2]
+Retrieved 21st August, 2011 from [3] by Robert Layton
+
+[1] https://creativecommons.org/licenses/by/2.0/
+[2] https://www.flickr.com/photos/vultilion/
+[3] https://www.flickr.com/photos/vultilion/6056698931/sizes/z/in/photostream/
+
+
+
+
+Source package: scikit-learn, sklearn/datasets/images. Original bundled
+README text above is retained, including its differing name and profile
+for flower.jpg. Flickr profile for flower.jpg: vultilion. No changes to
+the two source JPEG files. The review and documentation use scaled
+previews with sampling overlays. The controls are generated separately
+by tests/make_controls.py. The benchmark creates temporary tiled copies
+of flower.jpg and does not redistribute its generated inputs.

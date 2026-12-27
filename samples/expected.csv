@@ -1,0 +1,15 @@
+image,scenario,expected,accept,observation
+photos/flower.jpg,Orange petals around a red centre,Orange with possible red.,orange|orange+red,The full frame favours teal foliage. The sampling regions preserve both orange petals and the red centre.
+photos/china.jpg,Building and lake meet near the centre,Several colours. Move closer.,mixed,"The frame spans roof, sky and water. No one colour reliably describes the intended object."
+controls/navy.png,Dark blue swatch,Dark blue.,blue,The low brightness adds a dark qualifier. The channels still differ enough to preserve blue.
+controls/black_fabric.png,Dark neutral swatch,Black.,black,A dim neutral is described as black without triggering a retake.
+controls/low_light.png,Very little channel signal,Ask for more light.,low_light,The pixels cannot distinguish poor lighting from a genuinely black item. The prompt gives a way to check.
+controls/glare.png,Almost all channels clipped,Warn about glare.,clipped,Nearly saturated channels trigger a warning. A real white surface could also produce this result.
+controls/cream.png,Warm pale swatch,Beige.,beige,Warmth survives the neutral threshold. More yellow illumination could shift this boundary.
+controls/white.png,Cool white swatch,White.,white,"A small blue bias is ignored, avoiding an unnecessary hue label."
+controls/red_target.png,Small red circle centred on blue,Red in the centre.,red,The red circle covers about 4% of the frame but fills the core. The whole-frame vote misses it.
+controls/off_axis.png,Same red circle moved to the right,Red target.,red,A deliberate miss. The blue centre wins even though the intended target is red. Re-aiming is essential.
+controls/two_tone.png,Split black and white,Black and white.,black+white,Both halves contribute equally. The text avoids guessing a pattern or object.
+controls/stripes.png,Blue and white bands,Blue and white.,blue+white,The two bands appear in the core as well as the surrounding regions.
+controls/busy.png,Four repeating colours,Several colours. Move closer.,mixed,The two strongest families have little support. The response asks for a closer view.
+controls/reflection.png,Small highlight over green,Green.,green,One bright spot would mislead a single-pixel method. Most nearby pixels remain green.
