@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Colour / Offline case review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5ee;color:#143832;font:16px/1.45 system-ui,sans-serif}
+header{background:#123831;color:white}header>div,main,footer{width:min(1240px,94%);margin:auto}
+header>div,.meta,aside>div,.summary{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header>div{padding:22px 0}.summary{gap:24px;font-size:.92rem}.summary b{font-size:1.4rem;margin-right:5px}
+h1{font:normal 1.8rem Georgia,serif;margin:0;display:flex;align-items:center;gap:12px}
+i{width:28px;height:28px;border-radius:50%;background:conic-gradient(#ffab5f 33%,#f27452 33% 66%,#a3dcbd 66%)}
+main{display:grid;grid-template-columns:300px minmax(0,1fr);gap:26px;margin-top:28px}
+aside{align-self:start}aside>div{margin-bottom:15px}
+button,select,input{font:inherit;cursor:pointer;color:inherit;accent-color:#185a4c}
+:focus-visible{outline:3px solid #cc5215;outline-offset:2px}
+button{display:flex;gap:13px;width:100%;align-items:center;text-align:left;padding:12px;border:1px solid transparent;border-radius:12px;background:transparent;margin-bottom:4px;font-size:.9rem}
+button[aria-current=true]{background:#e2eee3;border-color:#387469}button:hover{background:#e6ebe2}button img{width:51px;height:51px;object-fit:cover;border-radius:8px;background:#ddd}
+button small{display:block;font-size:.78rem;color:#4e605b;margin-top:3px}nav{max-height:74vh;overflow:auto;padding:5px}
+select{border:1px solid #859a92;background:white;border-radius:6px;padding:5px 10px;font-size:.9rem}
+article{background:#fff;border:1px solid #dce1d7;padding:clamp(16px,3vw,40px);border-radius:18px;margin-bottom:24px;overflow-wrap:anywhere}
+.meta,h3,aside>div>span{font:600 .76rem/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em;color:#43645b;margin:0}
+h2,blockquote{font:normal clamp(1.65rem,2.7vw,2.5rem)/1.12 Georgia,serif;letter-spacing:-.022em}
+h2{margin:12px 0 24px}blockquote{margin:8px 0 24px;color:#125a49}
+.pair{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:28px}
+.stage{background:#eef1eb;display:grid;place-items:center;border-radius:14px;overflow:hidden}
+figure{margin:0;position:relative;max-width:100%}figure img{display:block;max-height:320px;max-width:100%;width:auto}
+svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:white;stroke-width:2;filter:drop-shadow(0 0 2px #000)}
+.hide svg{display:none}p{margin:5px 0 16px}
+strong{font-size:.84rem;padding:5px 12px;border-radius:99px;background:#eee;display:inline-block}
+.Match{background:#dbf1df;color:#115740}.Review{background:#ffdfc9;color:#8b370f}
+.insight{background:#fcf2e8;border-left:3px solid #de6a38;margin:25px 0;padding:14px 18px}.insight h3{color:#903e14}.insight p{margin-bottom:0}
+.evidence{align-items:start}ul{padding:0;margin:10px 0}li,dl{display:grid;align-items:center;font-size:.94rem;gap:6px}
+li{grid-template-columns:95px 1fr 50px;margin:3px 0}meter{width:100%;height:14px;accent-color:#287264}
+meter::-webkit-meter-optimum-value{background:#287264}li b,dd{text-align:right}small,footer{color:#52665e}
+dl{grid-template-columns:1fr 1fr;margin:10px 0}dd{margin:0;font-weight:bold}
+footer{padding:0 0 32px;font-size:.89rem}summary{cursor:pointer}footer p{max-width:75ch}
+[hidden]{display:none!important}label{font-size:.9rem;display:block;margin:12px 0}
+@media(max-width:960px){main{grid-template-columns:235px minmax(0,1fr);gap:12px}.pair{grid-template-columns:1fr}.stage img{max-height:245px}}
+@media(max-width:700px){main{display:block;margin-top:15px}.summary{gap:12px}nav{max-height:170px}aside>div{margin-bottom:3px}.pair{gap:18px}header>div{gap:8px;padding:15px 0}}
+@media print{header,aside,footer{display:none}main{display:block}article[hidden],article{display:block!important;break-after:page;border:0}.pair{grid-template-columns:1fr 1fr}}
+</style>
+<header><div><h1><i></i>Colour / Case review</h1>
+<div class="summary"><span><b>$total</b> cases</span><span><b>$matches</b> matched</span><span><b>$misses</b> to review</span></div></div></header>
+<main><aside><div><span>Test cases</span><select aria-label="Filter test cases"><option>All cases</option><option>Review</option><option>Match</option><option>Unscored</option></select></div>
+<nav aria-label="Choose a case">$nav</nav>
+<label><input type="checkbox" checked> Show sampling regions</label>
+</aside>
+<div aria-live="polite"><p id="empty" hidden>No cases in this filter.</p>$panels</div></main>
+<footer><details><summary>How to read this review</summary>
+<p>The three squares mark the centre, middle and outer sampling boundaries. Their separate contributions are 50%, 35% and 15%. Boxes are approximate after rounding and resizing. The frame and single-pixel baselines always pick one colour. A match checks the accepted family set or prompt type. Shade wording still needs human review. Times cover analysis only.</p>
+<p>Bundled photos come from scikit-learn. See samples/ATTRIBUTION.txt for the original Flickr credits and CC BY 2.0 terms. Preview images are resized. Synthetic controls are separate from photos.</p>
+</details></footer>
+<script>
+const buttons=[...document.querySelectorAll('nav button')],panels=[...document.querySelectorAll('article')];
+function show(selected){
+  buttons.forEach((b,i)=>{b.setAttribute('aria-current',String(b===selected));panels[i].hidden=b!==selected});
+  document.querySelector('#empty').hidden=!!selected;
+}
+buttons.forEach(b=>b.onclick=()=>show(b));
+document.querySelector('select').onchange=e=>{
+  buttons.forEach(b=>b.hidden=e.target.selectedIndex>0&&b.dataset.status!==e.target.value);
+  show(buttons.find(b=>!b.hidden));
+};
+document.querySelector('input').onchange=e=>document.body.classList.toggle('hide',!e.target.checked);
+show(buttons[0]);
+</script>
+</html>

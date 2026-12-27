@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+tmp/
+my_photos/*
+!my_photos/README.md
+results.csv
+*.zip
