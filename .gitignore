@@ -3,7 +3,10 @@ __pycache__/
 *.pyc
 .DS_Store
 tmp/
-my_photos/*
-!my_photos/README.md
+check/
+my_photos/
+retakes/
+results/personal/
+output/
 results.csv
 *.zip

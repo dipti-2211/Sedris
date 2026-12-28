@@ -50,7 +50,7 @@ footer{padding:0 0 32px;font-size:.89rem}summary{cursor:pointer}footer p{max-wid
 <div aria-live="polite"><p id="empty" hidden>No cases in this filter.</p>$panels</div></main>
 <footer><details><summary>How to read this review</summary>
 <p>The three squares mark the centre, middle and outer sampling boundaries. Their separate contributions are 50%, 35% and 15%. Boxes are approximate after rounding and resizing. The frame and single-pixel baselines always pick one colour. A match checks the accepted family set or prompt type. Shade wording still needs human review. Times cover analysis only.</p>
-<p>Bundled photos come from scikit-learn. See samples/ATTRIBUTION.txt for the original Flickr credits and CC BY 2.0 terms. Preview images are resized. Synthetic controls are separate from photos.</p>
+<p>The two example photos under samples/photos come from scikit-learn. See samples/ATTRIBUTION.txt for the original Flickr credits and CC BY 2.0 terms. Preview images are resized. Synthetic controls are separate from photos.</p>
 </details></footer>
 <script>
 const buttons=[...document.querySelectorAll('nav button')],panels=[...document.querySelectorAll('article')];
